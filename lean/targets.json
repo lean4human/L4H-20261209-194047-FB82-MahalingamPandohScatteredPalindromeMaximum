@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-194047-FB82-MahalingamPandohScatteredPalindromeMaximum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite word $w$, let $SP(w)$ be the number of distinct nonempty palindromic subsequences and let $q=|\\operatorname{Alph}(w)|$ count the different letters appearing in $w$. A subsequence is obtained by deleting positions and keeping the remaining letters in order. It is palindromic when it equals its reversal.\n\nMahalingam and Pandoh conjecture that the maximum of $SP(w)$ over all words of length $n$ is\n$$\nM(n)=\\begin{cases}\n3\\cdot 2^{\\lceil n/2\\rceil-1}-2, & n\\text{ odd},\\\\\n2^{n/2+1}-2, & n\\text{ even}.\n\\end{cases}\n$$\n\nFor each $n\\ge 1$, every word of length $n$ satisfies $SP(w)\\le M(n)$. Equality forces $q=\\lceil n/2\\rceil$ for odd $n$, and $q\\in\\{n/2,n/2+1\\}$ for even $n$. Each listed value of $q$ is attained by some word of length $n$ with $SP(w)=M(n)$.",
+          "title": "Mahalingam–Pandoh Conjecture 5.6 on the maximum number of scattered palindromes",
+          "value": "Theorem 5.4 determines the maximum at each feasible $q\\ge n/2$. The conjecture gives the maximum over all alphabet sizes and determines exactly which sizes attain it."
+        },
+        "zh": {
+          "statement": "对有限词 $w$，记 $SP(w)$ 为其不同的非空回文子序列数，记 $q=|\\operatorname{Alph}(w)|$ 为词中实际出现的不同字母数。子序列通过删除若干位置并保留其余字母的顺序得到。与自身反转相等的子序列称为回文子序列。\n\nMahalingam 和 Pandoh 猜想，所有长度为 $n$ 的词中，$SP(w)$ 的最大值为\n$$\nM(n)=\\begin{cases}\n3\\cdot 2^{\\lceil n/2\\rceil-1}-2, & n\\text{ 为奇数},\\\\\n2^{n/2+1}-2, & n\\text{ 为偶数}.\n\\end{cases}\n$$\n\n对每个 $n\\ge 1$，任意长度为 $n$ 的词均满足 $SP(w)\\le M(n)$。取等时，奇数 $n$ 须有 $q=\\lceil n/2\\rceil$，偶数 $n$ 须有 $q\\in\\{n/2,n/2+1\\}$。对列出的每个 $q$，都存在长度为 $n$、恰有 $q$ 种字母且满足 $SP(w)=M(n)$ 的词。",
+          "title": "Mahalingam–Pandoh 猜想 5.6：不同回文子序列的最大数目",
+          "value": "定理 5.4 给出每个可行的 $q\\ge n/2$ 下的最大值。猜想把极值范围扩展至所有字母数，并确定哪些字母数可以达界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kalpana Mahalingam",
+          "Palak Pandoh"
+        ],
+        "locator": "arXiv:2108.02729v1, §5, Conjecture 5.6, p. 18. See §2, pp. 2–3, for the definitions.",
+        "path": "README.md",
+        "prior_credit": "Kalpana Mahalingam and Palak Pandoh posed Conjecture 5.6. Their Theorem 5.4 gives the exact maximum for each feasible q ≥ n/2. Remark 5.5 gives the maximum and the attaining alphabet sizes in that range. The pinned TrureTuring declaration ScatteredPalindromeMaximum.result proves the unrestricted upper bound, attainment at each listed size, and the restriction on alphabet sizes under equality.",
+        "revision": "f353ceaf755b917b1a6ad98aebfb39860e7f7738",
+        "sha256": "e5108076eca806122512475379748efaee7e4bb7e7a6da1dac8a85157566901f"
+      },
+      "state": "preparing",
+      "target_digest": "d5172dddbe3a295b2ddbbc6ab87eb91370edaa57132c864cecaf307840c7dc71"
+    }
+  }
 }

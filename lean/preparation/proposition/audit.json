@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty list is excluded explicitly. A singleton subsequence is unchanged by reversal and contributes once per letter occurring in the word.",
+      "clause": "palindrome-count",
+      "conclusion": "The cardinality of the filtered finset is SP(w), the number of distinct nonempty scattered palindromic subwords.",
+      "definitions": "List.sublists enumerates position deletions in order. Conversion to a finset identifies equal letter lists, and the filter checks both nonemptiness and reversal equality.",
+      "dependencies": "The target uses Mathlib list sublists, list reversal, finite sets and their cardinalities to realize the definitions in Section 2.",
+      "hypotheses": "Decidable equality of letters lets Lean compare the finite lists and form the finset. Section 2 permits arbitrary finite letter patterns.",
+      "nonvacuity": "The one-letter word has one counted subsequence. Repeated embeddings of its letter in a longer word still give a single singleton value.",
+      "quantifiers": "For each finite word, the counted objects are candidate subsequence words read in the order of the retained positions.",
+      "scope_and_credit": "The authors define SPAL(w) and SP(w) in Section 2, pages 2–3. The representation counts subsequence values and allows noncontiguous retained positions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty word gives zero letters. A constant nonempty word gives exactly one letter at any positive length.",
+      "clause": "alphabet-size",
+      "conclusion": "The cardinality of w.toFinset is the q used in the equality restriction and the existential length and alphabet count conditions.",
+      "definitions": "The distinct singleton subwords in Alph(w) correspond to the letters in w.toFinset by mapping each letter to its singleton list.",
+      "dependencies": "Only list-to-finite-set conversion and finite-set cardinality are involved in the alphabet-size definition.",
+      "hypotheses": "The relevant Lean alphabet has decidable equality, which is used by List.toFinset to deduplicate occurring letters.",
+      "nonvacuity": "A list of q distinct natural numbers realizes alphabet size q for length q. Repeated entries leave the support size unchanged.",
+      "quantifiers": "For every finite word, the size q refers to the set of symbols occurring in that particular word.",
+      "scope_and_credit": "The paper uses Alph(w) for singleton subwords in Section 2 and fixes its cardinality in the definition of the maxima for prescribed q.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first odd length gives M(1) = 1. The even expression gives M(0) = 0 and M(2) = 2, with the subtractions defined in natural numbers.",
+      "clause": "parity-maximum",
+      "conclusion": "The odd value is three times the power of two with exponent ceiling(n/2) minus one, then minus two. The even value is two raised to the exponent (n/2 + 1), then minus two.",
+      "definitions": "On odd n, natural division (n + 1) / 2 is the ceiling of n / 2. On even n, natural division n / 2 is exact.",
+      "dependencies": "The Lean expression uses natural remainder, division, exponentiation and subtraction. The powers are grouped before the final subtraction of two.",
+      "hypotheses": "Word lengths are natural numbers. The branch test n % 2 = 1 gives a nonnegative odd exponent after subtracting one.",
+      "nonvacuity": "Both branches occur at positive lengths, for example lengths one and two, and have compatible sharp values there.",
+      "quantifiers": "The proposed value is a function of every natural length n. The parity test selects exactly one of its two branches.",
+      "scope_and_credit": "Both parity expressions are stated in Conjecture 5.6 on page 18 and also occur for the restricted range in Remark 5.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lengths one and two the allowed sets are respectively {1} and {1, 2}. The target uses a separate boundary convention for the empty word.",
+      "clause": "permitted-alphabet",
+      "conclusion": "For odd n, q must equal the ceiling of n/2. For even n, q must equal n/2 or n/2 + 1, with either equality sufficient for this predicate.",
+      "definitions": "The length n is tested for odd parity by remainder two. The expressions in q use natural division, with (n + 1) / 2 giving the ceiling on odd lengths.",
+      "dependencies": "The predicate uses natural remainder, division and addition, with propositional disjunction for the two even alternatives.",
+      "hypotheses": "The predicate is defined at all natural lengths. Both target clauses using it require the word length to be positive.",
+      "nonvacuity": "For each positive length the parity list contains at least one value and all its entries lie in the feasible range from one to n.",
+      "quantifiers": "For each natural length n and candidate alphabet size q, permittedQ evaluates the parity-dependent condition on q.",
+      "scope_and_credit": "Conjecture 5.6 on page 18 supplies both lists of alphabet sizes. Its use of “and” lists the two admissible even sizes as alternatives for a single q.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal quantifier also covers the empty word, where both sides are zero. Positive lengths follow the two parity branches.",
+      "clause": "universal-bound",
+      "conclusion": "The relation is SP(w) less than or equal to M(length(w)), which is the upper-bound part of a sharp maximum.",
+      "definitions": "Its left side is the cardinality of the set of distinct nonempty palindromic subsequences. Its right side is the parity value at the length of the same list.",
+      "dependencies": "The first conjunct relies on the definitions of sp and maxSP. Theorem 5.4 is source background for dense alphabets and is absent from the Lean hypotheses.",
+      "hypotheses": "The claim uses the decidable alphabet instance for the finite-set count. It admits every feasible q, including q below half the word length.",
+      "nonvacuity": "At length one a singleton list has count one. The separate existential conjunct supplies a sharp witness at every positive length.",
+      "quantifiers": "The first conjunct universally quantifies a type with decidable equality and every finite list over that type, hence all lengths and all letter counts occurring at each length.",
+      "scope_and_credit": "Conjecture 5.6 asks for the upper bound at all alphabet sizes. Theorem 5.4 and Remark 5.5 give the dense-alphabet part, and the frozen statement explicitly records the zero-length boundary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one permits q = 1. At length two the words [0, 0] and [0, 1] witness q = 1 and q = 2 respectively. Length zero lies outside this existential clause.",
+      "clause": "attainment",
+      "conclusion": "The witness satisfies a conjunction of length n, alphabet size q and SP(w) = M(n) in the order shown in the target.",
+      "definitions": "The length is the list length, q counts its different entries, and SP(w) is computed by the same palindrome finset as in the upper bound.",
+      "dependencies": "The target uses permittedQ, alphabetSize, sp and maxSP. Theorem 5.4 gives an attaining construction and the value at each of the listed feasible q.",
+      "hypotheses": "The antecedents are 1 ≤ n and permittedQ n q. Both even alternatives independently qualify for the existential conclusion.",
+      "nonvacuity": "For n = 2k+1 the given q is k+1, and for n = 2k with k at least one the given q is k or k+1. All these values are between one and n.",
+      "quantifiers": "For every positive n and each q satisfying the parity condition, there exists a natural-letter list simultaneously realizing that length, that q and the maximum count.",
+      "scope_and_credit": "Conjecture 5.6 names the maximizing sizes. Theorem 5.4 with the construction on page 17 confirms existence at each listed size, so the explicit existential clause retains that source meaning.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the only permitted q is one. For n = 2 the alternatives are one and two. The zero-length boundary is handled by the universal bound.",
+      "clause": "equality-alphabet",
+      "conclusion": "If a word attains the maximum, its q is the odd ceiling or one of the two even choices. Attainment for each choice is given by the separate existential clause.",
+      "definitions": "The permittedQ predicate reads odd parity as the unique ceiling choice, and even parity as the disjunction of n/2 and n/2 + 1.",
+      "dependencies": "The exact Lean conclusion applies permittedQ to the length and distinct-letter count. There is no structural word-pattern hypothesis.",
+      "hypotheses": "The hypotheses are 1 ≤ length(w) and SP(w) = M(length(w)). The implication applies with no fixed alphabet size.",
+      "nonvacuity": "The equality antecedent holds for witnessed extremal words at each positive length, and both even choices are feasible once n is at least two.",
+      "quantifiers": "For every decidable alphabet and every positive-length word, the equality antecedent implies a restriction on that word’s alphabet size.",
+      "scope_and_credit": "The clause follows the words “this bound is achieved only when” in Conjecture 5.6. The restricted equality statement in Remark 5.5 concerns q at least half the length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero, the occurring alphabet has size zero, and the positive-length guards keep the even formula for permittedQ from imposing a witness with one occurring letter.",
+      "clause": "empty-word",
+      "conclusion": "The universal inequality holds with equality at length zero. The target requires the listed sizes and their attaining witnesses at positive lengths.",
+      "definitions": "Filtering out the empty list makes SP of the empty word zero, and the even branch gives M(0) = 2^1 minus 2 = 0.",
+      "dependencies": "The empty-word bound uses only the same sp and maxSP definitions and their values on the empty list and zero.",
+      "hypotheses": "The bound requires decidable equality of letters at all lengths. Attainment and the equality-size clause each use a positive-length antecedent.",
+      "nonvacuity": "A concrete length-zero instance is the empty list over the natural numbers, and at positive length one the separate existential clause has a singleton witness.",
+      "quantifiers": "The universal bound is stated for every list, so it specializes to the unique length-zero list over each quantified alphabet.",
+      "scope_and_credit": "Section 2 includes the empty word and excludes empty palindromic subsequences. Theorem 5.4 starts with n = 0, and the frozen manuscript makes this boundary explicit for the bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d9f67ec21dd7768308c497ee813979f2bcaca365c62770db28de11712271f508",
+  "repository": "lean4human/L4H-20261209-194047-FB82-MahalingamPandohScatteredPalindromeMaximum",
+  "reviewer_operation": "site-review-Twp041LVwcbJLViyiDLtqOLhUkH39fwi1IfpZjOskcg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 2 defines subsequences by deletion, palindromes by reversal, and SP by counting distinct nonempty values. Conjecture 5.6 on page 18 specifies the maximum over all alphabet sizes, its two parity values and the necessary sizes for equality. The frozen target includes a universal upper bound and the necessity implication. Each listed size is feasible and meets q ≥ n/2. Theorem 5.4 gives the attained value 2^(n-q)(2q-n+2) - 2. For n = 2k+1 and q = k+1 this is 3 times 2^k minus two. For n = 2k, q = k and q = k+1 give the same value 2^(k+1) - 2. This accounts for the separate existential clause. The empty-word convention yields the admitted zero boundary, with positive length retained for the other two clauses. Finite relabelling preserves length, occurring-letter count and distinct palindromic subsequences. Section 6 separately asks for fixed sparse-alphabet maxima and a characterization of fixed-size extremizers.",
+  "source_digest": "e5108076eca806122512475379748efaee7e4bb7e7a6da1dac8a85157566901f",
+  "target_id": "proposition"
+}

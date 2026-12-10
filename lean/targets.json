@@ -24,6 +24,30 @@
           "value": "定理 5.4 给出每个可行的 $q\\ge n/2$ 下的最大值。猜想把极值范围扩展至所有字母数，并确定哪些字母数可以达界。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty list gives SP = M(0) = 0 and is covered by the upper bound. The attainment and equality-size clauses start at length one. Lengths one and two realize the first odd and even choices.",
+        "correspondence": {
+          "conclusion": "Every word has count at most the formula at its length. Each listed alphabet size has an attaining word, and equality for a positive-length word forces a listed size.",
+          "correspondence": "Each clause pairs an exact frozen README excerpt with an exact Target.lean fragment. The paper’s odd ceiling, even disjunction and only-when direction are preserved.",
+          "definitions": "The target counts finite-set values of nonempty reverse-invariant subsequence lists, counts the distinct occurring letters, and defines the two parity-dependent bounds and permitted sizes.",
+          "hypotheses": "Universal list statements use a decidable alphabet. Attainment and the equality restriction apply at positive length. The bound permits every letter count.",
+          "reviewer": "site-review-Twp041LVwcbJLViyiDLtqOLhUkH39fwi1IfpZjOskcg",
+          "scope": "The target settles the global maximum over letter counts and its attaining letter counts. The two questions in Section 6 concern fixed sparse alphabet maxima and a characterization of the words attaining the fixed-size bounds.",
+          "source_statement": "The frozen README presents Conjecture 5.6 in arXiv:2108.02729v1 on page 18, with the definitions in Section 2 and the dense-alphabet result in Theorem 5.4 and Remark 5.5 as context."
+        },
+        "dependencies": "The frozen proposition imports Mathlib and uses finite-list definitions directly. The separate proof cites the named TrureTuring result at its complete pinned revision.",
+        "domains": "Words are finite lists, lengths and alphabet sizes are natural numbers, the universal clauses use decidable equality, and natural-number letters give all required existential witnesses by finite relabelling.",
+        "evidence": {
+          "audit_sha256": "a8824d8108b85229bc8a7229deaa36898e947f7875d92b6177e9dd6db58a4e40",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d9f67ec21dd7768308c497ee813979f2bcaca365c62770db28de11712271f508"
+        },
+        "nonvacuity": "For every positive length, the listed alphabet sizes are feasible. The construction in Theorem 5.4 attains the claimed value in each listed fixed-size class, which has enough letters for a natural-number witness.",
+        "preparer": "site-publication-f353ceaf755b917b1a6ad98aebfb39860e7f7738",
+        "reviewer": "site-review-Twp041LVwcbJLViyiDLtqOLhUkH39fwi1IfpZjOskcg",
+        "source_sha256": "e5108076eca806122512475379748efaee7e4bb7e7a6da1dac8a85157566901f",
+        "target_digest": "d5172dddbe3a295b2ddbbc6ab87eb91370edaa57132c864cecaf307840c7dc71"
+      },
       "source": {
         "authors": [
           "Kalpana Mahalingam",
@@ -35,7 +59,7 @@
         "revision": "f353ceaf755b917b1a6ad98aebfb39860e7f7738",
         "sha256": "e5108076eca806122512475379748efaee7e4bb7e7a6da1dac8a85157566901f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d5172dddbe3a295b2ddbbc6ab87eb91370edaa57132c864cecaf307840c7dc71"
     }
   }

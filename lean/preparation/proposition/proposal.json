@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite word $w$, let $SP(w)$ be the number of distinct nonempty palindromic subsequences and let $q=|\\operatorname{Alph}(w)|$ count the different letters appearing in $w$. A subsequence is obtained by deleting positions and keeping the remaining letters in order. It is palindromic when it equals its reversal.",
+      "id": "palindrome-count",
+      "lean_fragment": "def MahalingamPandoh56.spal {α : Type*} [DecidableEq α] (w : List α) : Finset (List α) :=\n  w.sublists.toFinset.filter (fun u => u ≠ [] ∧ u.reverse = u)\n\ndef MahalingamPandoh56.sp {α : Type*} [DecidableEq α] (w : List α) : ℕ :=\n  (MahalingamPandoh56.spal w).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$q=|\\operatorname{Alph}(w)|$ count the different letters appearing in $w$.",
+      "id": "alphabet-size",
+      "lean_fragment": "def MahalingamPandoh56.alphabetSize {α : Type*} [DecidableEq α] (w : List α) : ℕ :=\n  w.toFinset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nM(n)=\\begin{cases}\n3\\cdot 2^{\\lceil n/2\\rceil-1}-2, & n\\text{ odd},\\\\\n2^{n/2+1}-2, & n\\text{ even}.\n\\end{cases}\n$$",
+      "id": "parity-maximum",
+      "lean_fragment": "def MahalingamPandoh56.maxSP (n : ℕ) : ℕ :=\n  if n % 2 = 1 then 3 * 2 ^ ((n + 1) / 2 - 1) - 2 else 2 ^ (n / 2 + 1) - 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equality forces $q=\\lceil n/2\\rceil$ for odd $n$, and $q\\in\\{n/2,n/2+1\\}$ for even $n$.",
+      "id": "permitted-alphabet",
+      "lean_fragment": "def MahalingamPandoh56.permittedQ (n q : ℕ) : Prop :=\n  if n % 2 = 1 then q = (n + 1) / 2 else q = n / 2 ∨ q = n / 2 + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\ge 1$, every word of length $n$ satisfies $SP(w)\\le M(n)$.",
+      "id": "universal-bound",
+      "lean_fragment": "(∀ (α : Type) [DecidableEq α] (w : List α), MahalingamPandoh56.sp w ≤\n    MahalingamPandoh56.maxSP w.length)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each listed value of $q$ is attained by some word of length $n$ with $SP(w)=M(n)$.",
+      "id": "attainment",
+      "lean_fragment": "(∀ n q : ℕ, 1 ≤ n → MahalingamPandoh56.permittedQ n q → ∃ w : List ℕ,\n    w.length = n ∧ MahalingamPandoh56.alphabetSize w = q ∧\n      MahalingamPandoh56.sp w = MahalingamPandoh56.maxSP n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equality forces $q=\\lceil n/2\\rceil$ for odd $n$, and $q\\in\\{n/2,n/2+1\\}$ for even $n$.",
+      "id": "equality-alphabet",
+      "lean_fragment": "(∀ (α : Type) [DecidableEq α] (w : List α), 1 ≤ w.length →\n    MahalingamPandoh56.sp w = MahalingamPandoh56.maxSP w.length →\n    MahalingamPandoh56.permittedQ w.length (MahalingamPandoh56.alphabetSize w))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The upper bound also includes $n=0$, where $SP(w)=M(0)=0$. Attainment at each listed alphabet size and the equality condition are stated for $n\\ge 1$.",
+      "id": "empty-word",
+      "lean_fragment": "(∀ (α : Type) [DecidableEq α] (w : List α), MahalingamPandoh56.sp w ≤\n    MahalingamPandoh56.maxSP w.length)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f353ceaf755b917b1a6ad98aebfb39860e7f7738",
+  "reading": {
+    "en": {
+      "contribution": "The target asserts a uniform upper bound with two parity formulas, existence of an attaining word at each listed alphabet size and a necessary alphabet-size condition for equality.",
+      "credit": "Kalpana Mahalingam and Palak Pandoh proposed Conjecture 5.6 and established the fixed-alphabet formula in Theorem 5.4 for q at least half the length. The pinned TrureTuring declaration result supplies the complete formal proof of the frozen proposition.",
+      "motivation": "An upper bound that depends only on word length answers how many distinct nonempty palindromic subsequences a word can have as its number of occurring letters varies.",
+      "statement": "For a finite word $w$, let $SP(w)$ be the number of distinct nonempty palindromic subsequences and let $q=|\\operatorname{Alph}(w)|$ count the different letters appearing in $w$. A subsequence is obtained by deleting positions and keeping the remaining letters in order. It is palindromic when it equals its reversal.\n\nMahalingam and Pandoh conjecture that the maximum of $SP(w)$ over all words of length $n$ is\n$$\nM(n)=\\begin{cases}\n3\\cdot 2^{\\lceil n/2\\rceil-1}-2, & n\\text{ odd},\\\\\n2^{n/2+1}-2, & n\\text{ even}.\n\\end{cases}\n$$\n\nFor each $n\\ge 1$, every word of length $n$ satisfies $SP(w)\\le M(n)$. Equality forces $q=\\lceil n/2\\rceil$ for odd $n$, and $q\\in\\{n/2,n/2+1\\}$ for even $n$. Each listed value of $q$ is attained by some word of length $n$ with $SP(w)=M(n)$.",
+      "title": "Mahalingam–Pandoh Conjecture 5.6 on the maximum number of scattered palindromes"
+    },
+    "zh": {
+      "contribution": "目标给出奇偶两种极值公式，对任意词断言统一上界，对每个指定字母数断言存在达界词，并约束所有达界词的字母数。",
+      "credit": "Kalpana Mahalingam 和 Palak Pandoh 提出猜想 5.6，并在定理 5.4 证明字母数至少为半个词长时的固定字母数极值。固定版本的 TrureTuring 声明 result 提供冻结命题的完整形式化证明。",
+      "motivation": "允许实际出现的字母数变化时，只依赖词长的精确极值衡量一个有限词最多可有多少个不同的非空回文子序列。",
+      "statement": "对有限词 $w$，记 $SP(w)$ 为其不同的非空回文子序列数，记 $q=|\\operatorname{Alph}(w)|$ 为词中实际出现的不同字母数。子序列通过删除若干位置并保留其余字母的顺序得到。与自身反转相等的子序列称为回文子序列。\n\nMahalingam 和 Pandoh 猜想，所有长度为 $n$ 的词中，$SP(w)$ 的最大值为\n$$\nM(n)=\\begin{cases}\n3\\cdot 2^{\\lceil n/2\\rceil-1}-2, & n\\text{ 为奇数},\\\\\n2^{n/2+1}-2, & n\\text{ 为偶数}.\n\\end{cases}\n$$\n\n对每个 $n\\ge 1$，任意长度为 $n$ 的词均满足 $SP(w)\\le M(n)$。取等时，奇数 $n$ 须有 $q=\\lceil n/2\\rceil$，偶数 $n$ 须有 $q\\in\\{n/2,n/2+1\\}$。对列出的每个 $q$，都存在长度为 $n$、恰有 $q$ 种字母且满足 $SP(w)=M(n)$ 的词。",
+      "title": "Mahalingam–Pandoh 猜想 5.6：不同回文子序列的最大数目"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-194047-FB82-MahalingamPandohScatteredPalindromeMaximum",
+  "review_scope": {
+    "boundary_cases": "The empty list gives SP = M(0) = 0 and is covered by the upper bound. The attainment and equality-size clauses start at length one. Lengths one and two realize the first odd and even choices.",
+    "correspondence": {
+      "conclusion": "Every word has count at most the formula at its length. Each listed alphabet size has an attaining word, and equality for a positive-length word forces a listed size.",
+      "correspondence": "Each clause pairs an exact frozen README excerpt with an exact Target.lean fragment. The paper’s odd ceiling, even disjunction and only-when direction are preserved.",
+      "definitions": "The target counts finite-set values of nonempty reverse-invariant subsequence lists, counts the distinct occurring letters, and defines the two parity-dependent bounds and permitted sizes.",
+      "hypotheses": "Universal list statements use a decidable alphabet. Attainment and the equality restriction apply at positive length. The bound permits every letter count.",
+      "reviewer": "site-review-Twp041LVwcbJLViyiDLtqOLhUkH39fwi1IfpZjOskcg",
+      "scope": "The target settles the global maximum over letter counts and its attaining letter counts. The two questions in Section 6 concern fixed sparse alphabet maxima and a characterization of the words attaining the fixed-size bounds.",
+      "source_statement": "The frozen README presents Conjecture 5.6 in arXiv:2108.02729v1 on page 18, with the definitions in Section 2 and the dense-alphabet result in Theorem 5.4 and Remark 5.5 as context."
+    },
+    "dependencies": "The frozen proposition imports Mathlib and uses finite-list definitions directly. The separate proof cites the named TrureTuring result at its complete pinned revision.",
+    "domains": "Words are finite lists, lengths and alphabet sizes are natural numbers, the universal clauses use decidable equality, and natural-number letters give all required existential witnesses by finite relabelling.",
+    "nonvacuity": "For every positive length, the listed alphabet sizes are feasible. The construction in Theorem 5.4 attains the claimed value in each listed fixed-size class, which has enough letters for a natural-number witness.",
+    "preparer": "site-publication-f353ceaf755b917b1a6ad98aebfb39860e7f7738",
+    "reviewer": "site-review-Twp041LVwcbJLViyiDLtqOLhUkH39fwi1IfpZjOskcg",
+    "source_sha256": "e5108076eca806122512475379748efaee7e4bb7e7a6da1dac8a85157566901f",
+    "target_digest": "d5172dddbe3a295b2ddbbc6ab87eb91370edaa57132c864cecaf307840c7dc71"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kalpana Mahalingam",
+      "Palak Pandoh"
+    ],
+    "locator": "arXiv:2108.02729v1, §5, Conjecture 5.6, p. 18. See §2, pp. 2–3, for the definitions.",
+    "path": "README.md",
+    "prior_credit": "Kalpana Mahalingam and Palak Pandoh posed Conjecture 5.6. Their Theorem 5.4 gives the exact maximum for each feasible q ≥ n/2. Remark 5.5 gives the maximum and the attaining alphabet sizes in that range. The pinned TrureTuring declaration ScatteredPalindromeMaximum.result proves the unrestricted upper bound, attainment at each listed size, and the restriction on alphabet sizes under equality.",
+    "revision": "f353ceaf755b917b1a6ad98aebfb39860e7f7738",
+    "sha256": "e5108076eca806122512475379748efaee7e4bb7e7a6da1dac8a85157566901f"
+  },
+  "source_digest": "e5108076eca806122512475379748efaee7e4bb7e7a6da1dac8a85157566901f",
+  "sources": {
+    "README.md": {
+      "sha256": "e5108076eca806122512475379748efaee7e4bb7e7a6da1dac8a85157566901f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The set of distinct nonempty palindromic subsequences of a word. -/\ndef MahalingamPandoh56.spal {α : Type*} [DecidableEq α] (w : List α) : Finset (List α) :=\n  w.sublists.toFinset.filter (fun u => u ≠ [] ∧ u.reverse = u)\n\ndef MahalingamPandoh56.sp {α : Type*} [DecidableEq α] (w : List α) : ℕ :=\n  (MahalingamPandoh56.spal w).card\n\ndef MahalingamPandoh56.alphabetSize {α : Type*} [DecidableEq α] (w : List α) : ℕ :=\n  w.toFinset.card\n\ndef MahalingamPandoh56.maxSP (n : ℕ) : ℕ :=\n  if n % 2 = 1 then 3 * 2 ^ ((n + 1) / 2 - 1) - 2 else 2 ^ (n / 2 + 1) - 2\n\ndef MahalingamPandoh56.permittedQ (n q : ℕ) : Prop :=\n  if n % 2 = 1 then q = (n + 1) / 2 else q = n / 2 ∨ q = n / 2 + 1\n\n/-- arXiv:2108.02729v1, Conjecture 5.6. The upper bound also holds for the empty word. -/\ndef wishpool_target_prop : Prop :=\n  (∀ (α : Type) [DecidableEq α] (w : List α), MahalingamPandoh56.sp w ≤\n    MahalingamPandoh56.maxSP w.length) ∧\n  (∀ n q : ℕ, 1 ≤ n → MahalingamPandoh56.permittedQ n q → ∃ w : List ℕ,\n    w.length = n ∧ MahalingamPandoh56.alphabetSize w = q ∧\n      MahalingamPandoh56.sp w = MahalingamPandoh56.maxSP n) ∧\n  (∀ (α : Type) [DecidableEq α] (w : List α), 1 ≤ w.length →\n    MahalingamPandoh56.sp w = MahalingamPandoh56.maxSP w.length →\n    MahalingamPandoh56.permittedQ w.length (MahalingamPandoh56.alphabetSize w))\n",
+    "state": "preparing",
+    "target_digest": "d5172dddbe3a295b2ddbbc6ab87eb91370edaa57132c864cecaf307840c7dc71"
+  },
+  "target_id": "proposition"
+}
